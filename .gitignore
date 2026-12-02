@@ -1,0 +1,16 @@
+# Generated data, logs, and exports
+output/*
+logs/*.log
+data/*.sqlite3
+data/*.db
+
+# Bundler & Ruby
+/.bundle/
+/vendor/bundle/
+*.gem
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

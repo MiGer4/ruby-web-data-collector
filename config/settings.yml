@@ -1,0 +1,35 @@
+application:
+  name: web_data_collector
+  log_level: info
+  log_file: "logs/app.log"
+
+source:
+  url: "https://books.toscrape.com/"
+  timeout: 15
+  item_selector: "article.product_pod"
+  fields:
+    name:
+      selector: "h3 a"
+      attribute: "title"
+    price:
+      selector: ".price_color"
+    availability:
+      selector: ".instock.availability"
+    url:
+      selector: "h3 a"
+      attribute: "href"
+
+database:
+  adapter: sqlite
+  path: "data/items.sqlite3"
+  table: items
+
+output:
+  directory: "output"
+  filename: "books"
+  formats:
+    - json
+    - csv
+    - yaml
+    - xml
+    - txt
